@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Mother's Day Mom</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(to bottom, #ffb6c1, #fff0f5);
+        overflow: hidden;
+        font-family: 'Segoe UI', cursive, sans-serif;
+        text-align: center;
+    }
+
+    h1 {
+        font-size: 3rem;
+        color: #d63384;
+        text-shadow: 0 0 15px white;
+        opacity: 0;
+        transform: scale(0.8);
+        transition: all 1s ease;
+        z-index: 2;
+    }
+
+    h1.show {
+        opacity: 1;
+        transform: scale(1);
+    }
+
+    button {
+        padding: 16px 40px;
+        font-size: 1.4rem;
+        border: none;
+        border-radius: 50px;
+        background: #ff69b4;
+        color: white;
+        cursor: pointer;
+        box-shadow: 0 0 20px rgba(255,105,180,0.7);
+        transition: 0.3s;
+        z-index: 2;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        background: #ff1493;
+    }
+
+    .flower {
+        position: absolute;
+        font-size: 35px;
+        animation: float 8s linear infinite;
+        opacity: 0.8;
+    }
+
+    @keyframes float {
+        0% {
+            transform: translateY(100vh) rotate(0deg);
+            opacity: 0;
+        }
+
+        20% {
+            opacity: 1;
+        }
+
+        100% {
+            transform: translateY(-10vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+
+    .flower:nth-child(3) { left: 10%; animation-duration: 7s; }
+    .flower:nth-child(4) { left: 25%; animation-duration: 9s; }
+    .flower:nth-child(5) { left: 40%; animation-duration: 6s; }
+    .flower:nth-child(6) { left: 60%; animation-duration: 8s; }
+    .flower:nth-child(7) { left: 75%; animation-duration: 10s; }
+    .flower:nth-child(8) { left: 90%; animation-duration: 7s; }
+
+    .heart {
+        position: absolute;
+        font-size: 25px;
+        animation: burst 1.5s ease-out forwards;
+    }
+
+    @keyframes burst {
+        0% {
+            transform: scale(0);
+            opacity: 1;
+        }
+
+        100% {
+            transform: translate(var(--x), var(--y)) scale(1.5);
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+
+<body>
+
+<button onclick="showMessage()">Click Here 💖</button>
+
+<h1 id="message">
+    🌸 Happy Mother's Day Mom!!! 💖
+</h1>
+
+<div class="flower">🌷</div>
+<div class="flower">🌸</div>
+<div class="flower">🌹</div>
+<div class="flower">💐</div>
+<div class="flower">🌺</div>
+<div class="flower">🌸</div>
+
+<script>
+function showMessage() {
+    document.getElementById("message").classList.add("show");
+
+    for (let i = 0; i < 30; i++) {
+        let heart = document.createElement("div");
+
+        heart.className = "heart";
+        heart.innerHTML = "💖";
+
+        heart.style.left = "50%";
+        heart.style.top = "50%";
+
+        heart.style.setProperty('--x',
+            (Math.random() * 600 - 300) + "px");
+
+        heart.style.setProperty('--y',
+            (Math.random() * 600 - 300) + "px");
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 1500);
+    }
+}
+</script>
+
+</body>
+</html>
